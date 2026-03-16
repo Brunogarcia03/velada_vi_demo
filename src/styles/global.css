@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cinzel", Courier, monospace;
+  src: url("/public/fonts/cinzel-regular.woff2");
+}
+
+@theme {
+  --font-cinzel: "Cinzel";
+}
+
+.depth-layer {
+  position: absolute;
+  width: 250%;
+  height: 250%;
+  top: -75%;
+  left: -75%;
+  will-change: transform;
+}
+
+.depth-mask {
+  width: 100%;
+  height: 100%;
+
+  mask-image: linear-gradient(#fff, #fff), url("/src/assets/logo.svg");
+
+  mask-size:
+    100% 100%,
+    var(--size);
+
+  mask-position: center, center;
+
+  mask-repeat: no-repeat, no-repeat;
+
+  mask-composite: exclude;
+
+  -webkit-mask-image: linear-gradient(#fff, #fff), url("/src/assets/logo.svg");
+
+  -webkit-mask-size:
+    100% 100%,
+    var(--size);
+
+  -webkit-mask-position: center, center;
+
+  -webkit-mask-repeat: no-repeat, no-repeat;
+
+  -webkit-mask-composite: xor;
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo img {
+  width: 400px;
+  height: auto;
+  z-index: 100;
+  object-fit: contain;
+}
+.depth-layer:nth-child(1) {
+  z-index: 7;
+  filter: drop-shadow(0 0 1rem hsl(0, 8%, 15%));
+}
+
+.depth-layer:nth-child(2) {
+  z-index: 6;
+  filter: drop-shadow(0 0 1rem hsl(0, 8%, 22%));
+}
+
+.depth-layer:nth-child(3) {
+  z-index: 5;
+  filter: drop-shadow(0 0 1rem hsl(0, 8%, 30%));
+}
+
+.depth-layer:nth-child(4) {
+  z-index: 4;
+  filter: drop-shadow(0 0 1rem hsl(0, 8%, 40%));
+}
+
+.depth-layer:nth-child(5) {
+  z-index: 3;
+  filter: drop-shadow(0 0 1rem hsl(0, 8%, 60%));
+}
+
+.depth-layer:nth-child(6) {
+  z-index: 2;
+}
+
+.depth-layer:nth-child(1) .depth-mask {
+  --size: 90%;
+  background: hsl(0, 8%, 4%);
+}
+
+.depth-layer:nth-child(2) .depth-mask {
+  --size: 77.5%;
+  background: hsl(0, 8%, 8%);
+}
+
+.depth-layer:nth-child(3) .depth-mask {
+  --size: 55%;
+  background: hsl(0, 8%, 14%);
+}
+
+.depth-layer:nth-child(4) .depth-mask {
+  --size: 37.5%;
+  background: hsl(0, 8%, 22%);
+}
+
+.depth-layer:nth-child(5) .depth-mask {
+  --size: 27%;
+  background: hsl(0, 8%, 32%);
+}
+
+@media (max-width: 1000px) {
+  .depth-layer {
+    width: 500%;
+    height: 500%;
+    top: -200%;
+    left: -200%;
+  }
+}

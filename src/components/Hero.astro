@@ -1,0 +1,88 @@
+---
+import logo from "../assets/logo.avif";
+---
+
+<section
+  class="hero relative w-full h-svh bg-[#0f0d0d] cursor-pointer overflow-hidden"
+>
+  <div class="depth-layer">
+    <div class="depth-mask"></div>
+  </div>
+  <div class="depth-layer">
+    <div class="depth-mask"></div>
+  </div>
+  <div class="depth-layer">
+    <div class="depth-mask"></div>
+  </div>
+  <div class="depth-layer">
+    <div class="depth-mask"></div>
+  </div>
+  <div class="depth-layer hidden md:block">
+    <div class="depth-mask"></div>
+  </div>
+  <div class="depth-layer">
+    <div class="logo">
+      <img src={logo.src} alt="Logo Velada VI" />
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from "gsap";
+
+  const sensitivity = 0.3;
+  const lerp = 0.04;
+  const stagger_delay = 8;
+
+  const hero = document.querySelector(".hero");
+  const depthLayers = gsap.utils.toArray(".depth-layer");
+  const totalDepthLayers = depthLayers.length;
+
+  const mouse = { x: 0, y: 0 };
+
+  hero?.addEventListener("mousemove", (e: any) => {
+    const rect = hero.getBoundingClientRect();
+    mouse.x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    mouse.y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+  });
+
+  hero.addEventListener("mouseleave", () => {
+    mouse.x = 0;
+    mouse.y = 0;
+  });
+
+  const buffer_size = totalDepthLayers * stagger_delay + 1;
+  const cursor_trail = [];
+
+  const layers = depthLayers.map((node, i) => ({
+    el: node,
+    delay: (totalDepthLayers - 1 - i) * stagger_delay,
+    current: { x: 0, y: 0 },
+  }));
+
+  gsap.ticker.add(() => {
+    const rect = hero.getBoundingClientRect();
+
+    cursor_trail.push({
+      x: mouse.x * rect.width * sensitivity,
+      y: mouse.y * rect.height * sensitivity,
+    });
+
+    if (cursor_trail.length > buffer_size) {
+      cursor_trail.shift();
+    }
+
+    layers.forEach((layer) => {
+      const trailIndex = Math.max(0, cursor_trail.length - 1 - layer.delay);
+      const targetPos = cursor_trail[trailIndex];
+
+      layer.current.x += (targetPos.x - layer.current.x) * lerp;
+      layer.current.y += (targetPos.y - layer.current.y) * lerp;
+
+      gsap.set(layer.el, {
+        x: layer.current.x,
+        y: layer.current.y,
+      });
+    });
+  });
+</script>

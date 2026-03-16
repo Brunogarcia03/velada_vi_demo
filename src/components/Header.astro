@@ -1,0 +1,193 @@
+<header
+  class="hero-header fixed flex flex-col items-center justify-center w-full z-99"
+>
+  <div
+    data-event-info=""
+    id="event-info"
+    class="event-info mt-3 flex flex-col items-center gap-2 sm:flex-row sm:gap-0"
+    data-astro-cid-j7pv25f6=""
+  >
+    <time
+      datetime="2026-07-25"
+      class="font-cinzel text-xs font-bold tracking-[0.2em] text-white md:text-sm"
+      data-astro-cid-j7pv25f6=""
+    >
+      25 DE JULIO
+    </time>
+    <span
+      class="hidden px-4 text-white/40 sm:inline"
+      aria-hidden="true"
+      data-astro-cid-j7pv25f6="">|</span
+    >
+    <time
+      datetime="2026-07-25T20:00:00+02:00"
+      class="font-cinzel text-xs font-bold tracking-[0.2em] text-white md:text-sm"
+      data-astro-cid-j7pv25f6=""
+    >
+      20:00H CET
+    </time>
+    <span
+      class="hidden px-4 text-white/40 sm:inline"
+      aria-hidden="true"
+      data-astro-cid-j7pv25f6="">|</span
+    >
+    <span
+      class="font-cinzel text-xs font-bold tracking-[0.2em] text-white md:text-sm"
+      data-astro-cid-j7pv25f6=""
+    >
+      ESTADIO DE LA CARTUJA, SEVILLA
+    </span>
+  </div>
+  <div
+    class="mt-5 pb-3 flex select-none items-center justify-center gap-3 text-[#f4e4c9] sm:gap-5 md:gap-7"
+    id="countdown-hero"
+    data-date="2026-07-25T20:00:00+02:00"
+    role="timer"
+    aria-label="Cuenta atrás para La Velada del Año VI"
+    data-astro-cid-j7pv25f6=""
+  >
+    <div class="flex flex-col items-center gap-1" data-astro-cid-j7pv25f6="">
+      <span
+        data-days=""
+        class="countdown-digit font-cinzel text-xl font-bold tabular-nums text-theme-cream sm:text-2xl md:text-3xl"
+        data-astro-cid-j7pv25f6="">130</span
+      >
+      <span
+        class="font-cinzel text-[0.55rem] font-semibold tracking-[0.3em] text-white/40 sm:text-[0.5rem]"
+        data-astro-cid-j7pv25f6="">DÍAS</span
+      >
+    </div>
+    <span
+      class="self-start mt-1 font-cinzel text-xl font-light text-theme-gold/30 sm:text-2xl md:text-3xl"
+      aria-hidden="true"
+      data-astro-cid-j7pv25f6="">:</span
+    >
+    <div class="flex flex-col items-center gap-1" data-astro-cid-j7pv25f6="">
+      <span
+        data-hours=""
+        class="countdown-digit font-cinzel text-xl font-bold tabular-nums text-theme-cream sm:text-2xl md:text-3xl"
+        data-astro-cid-j7pv25f6="">19</span
+      >
+      <span
+        class="font-cinzel text-[0.55rem] font-semibold tracking-[0.3em] text-white/40 sm:text-[0.5rem]"
+        data-astro-cid-j7pv25f6="">HORAS</span
+      >
+    </div>
+    <span
+      class="self-start mt-1 font-cinzel text-xl font-light text-theme-gold/30 sm:text-2xl md:text-3xl"
+      aria-hidden="true"
+      data-astro-cid-j7pv25f6="">:</span
+    >
+    <div class="flex flex-col items-center gap-1" data-astro-cid-j7pv25f6="">
+      <span
+        data-minutes=""
+        class="countdown-digit font-cinzel text-xl font-bold tabular-nums text-theme-cream sm:text-2xl md:text-3xl"
+        data-astro-cid-j7pv25f6="">21</span
+      >
+      <span
+        class="font-cinzel text-[0.55rem] font-semibold tracking-[0.3em] text-white/40 sm:text-[0.5rem]"
+        data-astro-cid-j7pv25f6="">MIN</span
+      >
+    </div>
+    <span
+      class="self-start mt-1 font-cinzel text-xl font-light text-theme-gold/30 sm:text-2xl md:text-3xl"
+      aria-hidden="true"
+      data-astro-cid-j7pv25f6="">:</span
+    >
+    <div class="flex flex-col items-center gap-1" data-astro-cid-j7pv25f6="">
+      <span
+        data-seconds=""
+        class="countdown-digit font-cinzel text-xl font-bold tabular-nums text-theme-cream sm:text-2xl md:text-3xl"
+        data-astro-cid-j7pv25f6="">44</span
+      >
+      <span
+        class="font-cinzel text-[0.55rem] font-semibold tracking-[0.3em] text-white/40 sm:text-[0.5rem]"
+        data-astro-cid-j7pv25f6="">SEG</span
+      >
+    </div>
+  </div>
+</header>
+
+<script>
+  import gsap from "gsap";
+  const countdown = document.querySelector("#countdown-hero");
+
+  const eventInfo = document.querySelector("#event-info");
+  const countdownHero = document.querySelector("#countdown-hero");
+  const digits = document.querySelectorAll(".countdown-digit");
+
+  const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+
+  tl.from(eventInfo, {
+    opacity: 0,
+    y: -20,
+    duration: 0.8,
+  })
+    .from(
+      countdownHero,
+      {
+        opacity: 0,
+        y: -10,
+        duration: 0.8,
+      },
+      "-=0.4",
+    )
+    .from(
+      digits,
+      {
+        opacity: 0,
+        y: 10,
+        stagger: 0.1,
+        duration: 0.6,
+      },
+      "-=0.5",
+    );
+
+  function animateDigit(el, value) {
+    gsap.fromTo(
+      el,
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: 1,
+        ease: "power2.out",
+        onStart: () => (el.textContent = value),
+      },
+    );
+  }
+
+  if (countdown) {
+    const targetDate = new Date(countdown.dataset.date).getTime();
+
+    const daysEl = countdown.querySelector("[data-days]");
+    const hoursEl = countdown.querySelector("[data-hours]");
+    const minutesEl = countdown.querySelector("[data-minutes]");
+    const secondsEl = countdown.querySelector("[data-seconds]");
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = days.toString().padStart(2, "0");
+      hoursEl.textContent = hours.toString().padStart(2, "0");
+      minutesEl.textContent = minutes.toString().padStart(2, "0");
+      animateDigit(secondsEl, seconds.toString().padStart(2, "0"));
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
+</script>
